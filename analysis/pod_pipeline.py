@@ -637,20 +637,7 @@ def plot_svd_results(svd_result, output_dir, ra_label='Ra'):
 
 def main():
     parser = argparse.ArgumentParser(
-        description='RBC Snapshot SVD Pipeline — Randomized SVD (Phase 3)',
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""
-示例:
-  # 小数据测试:
-  python snapshot_svd_pipeline.py --flow_dir ../Flow --output_dir ./results
-
-  # 大数据 (Randomized SVD 推荐):
-  python snapshot_svd_pipeline.py --flow_dir /data/Ra1e6/Flow --output_dir ./pod_results \\
-       --n_components 500 --power_iter 2
-
-  # 跳过已有步骤:
-  python snapshot_svd_pipeline.py --skip_phase1 --skip_phase2 --n_components 500
-        """)
+        description='RBC Snapshot SVD Pipeline — Randomized SVD (Phase 3)')
     parser.add_argument('--flow_dir', type=str, default=None)
     parser.add_argument('--output_dir', type=str, default=None)
     parser.add_argument('--para_dir', type=str, default=None)
@@ -669,16 +656,16 @@ def main():
     parser.add_argument('--mem_limit', type=float, default=None)
 
     parser.add_argument('--n_components', type=int, default=None,
-                        help='Randomized SVD 目标模态数 K (默认自动估算 min(N,M_3,2000))')
+                        help='Target mode count K for randomized SVD (default: min(N, M_3, 2000))')
     parser.add_argument('--power_iter', type=int, default=0,
-                        help='Randomized SVD 幂迭代次数 q (默认0, 推荐2~4提高精度)')
+                        help='Number of randomized SVD power iterations q (default: 0; 2-4 improves accuracy)')
     parser.add_argument('--oversampling', type=int, default=10,
-                        help='Randomized SVD 过采样维度 p (默认10)')
+                        help='Randomized SVD oversampling dimension p (default: 10)')
     parser.add_argument('--random_state', type=int, default=42,
-                        help='随机种子 (默认42, 用于可复现)')
+                        help='Random seed (default: 42, for reproducibility)')
 
     parser.add_argument('--rg_coefficient', type=int, default=1,
-                        help='RG 粗粒化系数 c (1=原始, 2/4/8/16/32/64, 默认1)')
+                        help='RG coarse-graining factor c (1=original, 2/4/8/16/32/64, default: 1)')
 
     args = parser.parse_args()
 
@@ -712,10 +699,16 @@ def main():
     params = parse_parameter_ini(args.para_dir)
     if params:
         print(f"  [parameter.ini] {args.para_dir}")
-        if args.ra is None and '瑞利数' in params:
-            args.ra = params['瑞利数']; ra_label = f'Ra={args.ra:g}'
-        if args.t_start is None and '开始时间' in params: args.t_start = int(params['开始时间'])
-        if args.t_end is None and '结束时间/tf' in params: args.t_end = int(params['结束时间/tf'])
+        if args.ra is None:
+            ra = params.get('Ra', params.get('瑞利数'))
+            if ra is not None:
+                args.ra = ra; ra_label = f'Ra={args.ra:g}'
+        if args.t_start is None:
+            v = params.get('t_start', params.get('开始时间'))
+            if v is not None: args.t_start = int(v)
+        if args.t_end is None:
+            v = params.get('t_end/tf', params.get('结束时间/tf'))
+            if v is not None: args.t_end = int(v)
 
     file_list_all = get_thermal_files_sorted(args.flow_dir)
     def _ext_step(f):
