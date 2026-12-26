@@ -717,7 +717,8 @@ def main():
         return int(n.replace('T',''))
 
     if args.t_start is not None or args.t_end is not None:
-        lo = args.t_start or -float('inf'); hi = args.t_end or float('inf')
+        lo = args.t_start if args.t_start is not None else -float('inf')
+        hi = args.t_end if args.t_end is not None else float('inf')
         file_list = [f for f in file_list_all if lo <= _ext_step(f) <= hi]
     else:
         file_list = file_list_all

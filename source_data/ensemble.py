@@ -11,13 +11,13 @@ from matplotlib.ticker import MaxNLocator
 
 CONFIG = dict(data='rbc_ra1e7_modes10.npz', output=None,
               frame=99900, dt=0.05, modes=10, time_window=50,
-              width_mm=180, height_mm=108, dpi=600, cmap='RdBu_r',
+              width_mm=180, height_mm=104, dpi=600, cmap='RdBu_r',
               arrow_stride=20, quiver_scale=.42, side_adiabatic=True)
 
 def main():
-    p=argparse.ArgumentParser(description="Generate the ensemble illustration.")
+    p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--data',default=None)
-    p.add_argument('--output',default=CONFIG['output'],help='PDF output path (default: ../figures/fig1.pdf)')
+    p.add_argument('--output',default=CONFIG['output'],help='PDF output path (default: <project>/latex/figures/fig1.pdf)')
     p.add_argument('--frame',type=int,default=CONFIG['frame'])
     p.add_argument('--dt',type=float,default=CONFIG['dt'])
     p.add_argument('--modes',type=int,default=CONFIG['modes'])
@@ -46,7 +46,7 @@ def main():
     fig=plt.figure(figsize=(args.width_mm/25.4,args.height_mm/25.4))
     ink='#24343d'; gray='#53646c'; blue='#2878a9'; red='#c34d49'; cmap=plt.get_cmap(CONFIG['cmap'])
 
-    W,H=180.,108.
+    W,H=180.,104.
     def box(x,y,w,h):
         return [x/W,1-(y+h)/H,w/W,h/H]
     def label(x,y,s,fs=9.,**kw):
@@ -73,10 +73,10 @@ def main():
         cb.set_ticklabels([f'−{v:.{decimals}f}','0',f'{v:.{decimals}f}'])
         cb.ax.tick_params(labelsize=8.3,pad=1,length=1.8,width=.48,colors=ink)
         cb.outline.set_edgecolor(gray);cb.outline.set_linewidth(.42)
-    title(1,3,'a','Cavity and flow')
-    title(91,3,'b','Reconstructed velocity and temperature')
-    title(1,54,'c','From a snapshot to the ensemble')
-    title(91,54,'d','Eigen microstates and amplitudes')
+    title(1,3,'a','Cavity and flow field')
+    title(91,3,'b','Velocity and temperature components')
+    title(1,53,'c','Sampling in time')
+    title(91,53,'d','Spatial modes and time coefficients')
 
     edge,top=26.,13.
     ax=fig.add_axes(box(9,top,edge,edge))
@@ -113,41 +113,44 @@ def main():
         if j==1: bar(im,119,41.5,44,vmax,3)
         if j==2: bar(im,164,41.5,21,.5,1)
 
-    label(22,60.5,'Fields at $t_j$',8.8)
-    for i,(q,color) in enumerate(zip('uvT',['#e2edf5','#e4efef','#f7e8e1'])):
-        y=65+9*i
-        r=fig.add_axes(box(5,y,34,8))
-        r.axis('off')
-        r.add_patch(Rectangle((0,0),1,1,fc=color,ec='none'))
-        r.text(.5,.5,r'$\mathbf{'+q+r'}(t_j)$',ha='center',va='center',color=ink,fontsize=9.6)
-    label(64,60.5,'Snapshot matrix',8.8)
-    arrow(41.8,78,47,78)
+    ax=fig.add_axes(box(0,64,42,28))
+    ax.set_xlim(0,42);ax.set_ylim(0,28);ax.axis('off')
+    for j in range(3):
+        x0=4.5+j*2.2;y0=0.1+j*9.65
+        tr=Affine2D().scale(20.5,8.5).skew_deg(34,0).translate(x0,y0)
+        xy=tr.transform([[0,0],[1,0],[1,1],[0,1]])
+        z=reconstruct(args.frame-2+j)[2]
+        ax.imshow(z,origin='lower',extent=[0,1,0,1],cmap=cmap,vmin=-.5,vmax=.5,
+                  interpolation='bilinear',transform=tr+ax.transData,zorder=j*2)
+        ax.add_patch(Polygon(xy,closed=True,fill=False,edgecolor=gray,lw=.6,zorder=j*2+1))
+        ax.text(x0+26.1,y0+3.5,[r'$t_j$',r'$t_{j+1}$',r'$t_{j+2}$'][j],
+                fontsize=9,color=ink,ha='left',va='center')
+    arrow(2.6,92,2.6,64);label(2.6,61.8,r'$t$')
+    label(22,60.5,'Successive snapshots',8.8)
+    label(62,60.5,'Snapshot matrix $X$',8.8)
+    arrow(40,78,46,78)
 
-    matrix=fig.add_axes(box(49,65,30,26))
-    matrix.set(xlim=(0,30),ylim=(0,3));matrix.axis('off')
-    for i,(q,pale,accent) in enumerate(zip('uvT',
-            ['#e2edf5','#e4efef','#f7e8e1'],['#bfd8ec','#c3e0df','#f2cbb8'])):
-        y0=2-i
-        matrix.add_patch(Rectangle((0,y0),30,1,fc=pale,ec='none'))
-        matrix.add_patch(Rectangle((6,y0),18,1,fc=accent,ec='none'))
-        matrix.text(15,y0+.5,rf'$\mathbf{{{q}}}(t_j)/s_{q}$',
-                    va='center',ha='center',fontsize=9.6,color=ink)
-    for x0 in (2,4,26,28):
-        matrix.plot([x0,x0],[0,3],lw=.5,color='white')
-    for y0 in (1,2):
-        matrix.plot([0,30],[y0,y0],lw=.85,color='white')
-    matrix.add_patch(Rectangle((6,0),18,3,fill=False,ec=gray,lw=.55,clip_on=False))
-    label(22,98,rf'$\Delta t={args.dt:g}\,t_f,\quad N_t=10^5$',9.1)
-    label(64,98,r'$X=[\ldots,\mathbf{x}_j,\ldots]$',9.6)
-    arrow(81,78,86.2,78)
+    matrix=fig.add_axes(box(47.5,64,29,28))
+    matrix.set(xlim=(0,29),ylim=(0,28));matrix.axis('off')
+    for x0,direction in [(.35,1),(28.65,-1)]:
+        matrix.plot([x0+1.5*direction,x0,x0,x0+1.5*direction],[27.8,27.8,.2,.2],color=ink,lw=.75,solid_capstyle='butt')
+    for x0,idx in zip([6.75,13.65,20.85],['j','j+1','j+2']):
+        for lo,hi in [(2,11.4),(16.6,26)]:
+            matrix.plot([x0,x0],[lo,hi],lw=.85,color=blue)
+        matrix.text(x0,14,rf'$\mathbf{{x}}_{{{idx}}}$',va='center',ha='center',fontsize=9.1,color=ink)
+    for x0 in (2.95,26.05):
+        matrix.text(x0,14,r'$\cdots$',va='center',ha='center',fontsize=7.7,color=gray)
+    label(22,97,rf'$\Delta t={args.dt:g}\,t_f,\quad N_t=10^5$',9.1)
+    label(62,97,r'$X\in\mathbb{R}^{3N_f\times N_t}$',9.6)
+    arrow(78,78,87,78)
 
-    centers=[99.,114.,129.]
+    centers=[98.,112.5,127.]
     for x0,q in zip(centers,['u','v','T']):
         label(x0,60.5,'$'+q+r'_k(\mathbf{x})$',9.1)
     label(161.9,60.5,r'$a_k(t)$',9.2)
     start=np.searchsorted(times,max(0,times[-1]-args.window))
     for k,y0 in enumerate([64.,79.]):
-        label(89.8,y0+6.5,str(k+1),8.6)
+        label(88.8,y0+6.5,str(k+1),8.6)
         for j,x0 in enumerate(centers):
             z=modes[j,:,:,k]
             ax,im=field(x0-6.5,y0,13,z/(np.max(abs(z)) or 1),1)
@@ -161,11 +164,11 @@ def main():
         ax.tick_params(labelsize=8.1,pad=1.1,length=1.8,colors=ink)
         for sp in ax.spines.values(): sp.set_color(gray)
         ax.set_ylabel(rf'$a_{k+1}$',fontsize=8.8,labelpad=1,color=ink)
-        ax.yaxis.set_label_coords(-.34,.5)
+        ax.yaxis.set_label_coords(-.398,.5)
         if k==0: ax.tick_params(labelbottom=False)
         else: ax.set_xlabel(r'$t_{\rm rel}/t_f$',fontsize=9.,labelpad=1.3,color=ink)
-    bar(im,114,95.5,28,1,0)
-    out=(Path(args.output) if args.output else Path(__file__).resolve().parents[1]/"figures"/'fig1')
+    bar(im,112.5,95,28,1,0)
+    out=(Path(args.output) if args.output else Path(__file__).resolve().parents[1]/"figures/fig1.pdf")
     out=(out if out.suffix.lower()=='.pdf' else out.with_suffix('.pdf'))
     out.parent.mkdir(parents=True,exist_ok=True)
     fig.savefig(out,dpi=args.dpi,facecolor='white')

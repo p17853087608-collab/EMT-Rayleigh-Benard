@@ -7,3 +7,4 @@ svd_output*/
 svd_results/
 *.tmp
 *.exe
+/rebuilt/

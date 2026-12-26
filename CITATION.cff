@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the version used in your analysis."
+title: "Eigen microstate theory of phase transitions and heat transport in two-dimensional Rayleigh–Bénard convection"
+version: 1.0.0
+type: software
+authors:
+  - family-names: Fan
+    given-names: Qingao
+  - family-names: Li
+    given-names: Xu
+  - family-names: Xue
+    given-names: Tingting
+repository-code: "https://github.com/p17853087608-collab/EMT-Rayleigh-Benard"
+license:
+  - MIT
+  - CC-BY-4.0

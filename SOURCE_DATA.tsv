@@ -1,0 +1,39 @@
+Item	PDF_stem	Data_paths	Description
+Figure 1	fig1	rbc_ra1e7_modes10.npz	Workflow illustration, ensemble.py
+Figure 2	scan	normalization_comparison.csv baseline_audit.csv velocity_variances.csv	Use b=1
+Figure 3	weak	normalization_comparison.csv RG_neighbors.csv panels/src/fig4567/data/npy/fig4	T1, W2
+Figure 4	onset	normalization_comparison.csv RG_neighbors.csv panels/src/fig4567/data/npy/fig5	T2, W1
+Figure 5	conversion	normalization_comparison.csv RG_neighbors.csv leading_fields.npz remote_proj.csv quarters.csv	T3, W1 and W2
+Figure 6	dispersion	normalization_comparison.csv RG_neighbors.csv panels/src/fig4567/data/npy/fig7 baseline_EMT.csv	T4, K90 and full weights
+Figure 7	selection	paired_EMT.csv paired_0init45.csv R3R4_W1W2_celltype.csv topology.csv	Compare the two prescribed starts
+Figure 8	signed	spectra_and_projections/two_states.npz spectra_and_projections/paired_moments.csv paired_moments_full.csv	Two-state projection
+Figure 9	heat	order_transport.csv heat_modes.csv truncation_sweep.csv local_currents.npz heat_budgets/field_maps.npz heat_budgets/letter_groups.csv	33 pairs, 1.45e6 to 6.3e6 inclusive
+Figure S1	figS1	schematic	Numerical layout only
+Figure S2	fig2	panels/src/fig2	Ten time records
+Figure S3	figS2	panels/src/fig2	Window tests, wall and angular momentum arrays
+Figure S4	figS3	panels/src/figS3/ra1e5_temperature_modes.npz	Block averaging illustration
+Figure S5	figRG	R5_fits.csv normalization_comparison.csv	All R5 records
+Figure S6	coverage_only	normalization_comparison.csv	C500
+Figure S7	figS5	baseline_audit.csv	Component amplitudes
+Figure S7.1	metric	metric_check.csv	Normalization comparison
+Figure S8	figS6	velocity_variances.csv baseline_audit.csv	Temporal variance
+Figure S9	figS10	paired_EMT.csv paired_0init45.csv topology.csv baseline_EMT.csv R3R4_W1W2_celltype.csv table_W1W2_A_dT_celltype.csv Ra_W1W2_A_dT_celltype.csv	All 45 pairs
+Figure S10	matched_fields	panels/src/fig17/data/npy paired_EMT.csv baseline_EMT.csv	Two forcings, three starts
+Figure S11	figS12	panels/src/fig17/data/npy/fig9 paired_EMT.csv baseline_EMT.csv	Second modes
+Figure S12	figS13	panels/src/fig17/data/npy	Second amplitudes
+Figure S13	figS16	grid_figureS20.csv grid_tableS5_monitors.csv grid_tableS5_spectra.csv grid_window_check.csv	Grid check
+Figure S14	fluctuation	quarter_participation.csv quarters.csv	Quarter statistics
+Figure S15	modes_balance transport_full	local_currents.npz heat_modes.csv order_transport.csv	Both PDF components, 90 runs
+Figure S16	closure	letter_budget.csv heat_budgets/paired.csv	Heat closure
+Figure S17	persistence	heat_budgets/windows.csv heat_budgets/paired.csv	Temporal robustness
+Table S1		normalization_comparison.csv baseline_EMT.csv	Regime sample sizes
+Table S2		normalization_comparison.csv	Absolute changes at b=4 and 32
+Table S3		grid_tableS5_monitors.csv grid_tableS5_spectra.csv grid_window_check.csv	Resolution comparison
+Table S4		residual_examples.csv r4_r5_residual.csv	Residual spectrum
+Table S5		order_transport.csv heat_budgets/paired.csv	Full budgets
+Table S6		letter_budget.csv heat_budgets/windows.csv heat_budgets/letter_sensitivity.csv	Window counts
+Table S7		heat_budgets/letter_conditional.csv truncation_sweep.csv	Conditional budgets
+Quarter ranks		quarters.csv	Unnumbered local ranks
+RG comparisons		normalization_comparison.csv RG_neighbors.csv	Scale comparisons
+Residual medians		residual_by_scale.csv	Regional medians
+Two-state model		heat_budgets/letter_groups.csv heat_budgets/letter_conditional.csv truncation_sweep.csv	Occupation and overlap

@@ -1,0 +1,19 @@
+{
+  "Ra": 1000000000.0,
+  "nx": 256,
+  "ny": 256,
+  "N": 100000,
+  "M_3": 196608,
+  "N_fluid": 65536,
+  "K_target": 500,
+  "K_trunc": 192,
+  "oversampling": 10,
+  "power_iter": 2,
+  "sigma_1": 105312.421875,
+  "sigma_1_norm": 0.7731942152411182,
+  "sigma_last_K": 59.285037994384766,
+  "total_energy": 18551627201.175583,
+  "method": "randomized_svd",
+  "rg_coefficient": 1,
+  "mode": "rms_u_v_T"
+}
