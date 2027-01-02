@@ -1,0 +1,13 @@
+{
+  "title": "Eigen microstate theory of phase transitions and heat transport in two-dimensional Rayleigh–Bénard convection",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Fan, Qingao", "affiliation": "Kunming University of Science and Technology"},
+    {"name": "Li, Xu", "affiliation": "Kunming University of Science and Technology"},
+    {"name": "Xue, Tingting", "affiliation": "Kunming University of Science and Technology"}
+  ],
+  "description": "<p>This archive contains the numerical solver, eigen microstate analysis code, processed data and plotting scripts for two-dimensional Rayleigh–Bénard convection. The data cover the eigenweight spectra, spatial coarse graining, initial-condition sensitivity and heat transport.</p><p>See README.md for reproduction instructions and SOURCE_DATA.tsv for the figure and table index. Run <code>python verify.py</code> to check the processed data. The complete raw flow-field time series are not included.</p><p>The MIT license applies to the code only. The processed data and scientific figures are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). See LICENSE and LICENSE-DATA.txt for the respective terms.</p>",
+  "access_right": "open",
+  "license": "mit",
+  "keywords": ["Rayleigh–Bénard convection", "eigen microstate theory", "phase transitions", "heat transport", "lattice Boltzmann method"]
+}
